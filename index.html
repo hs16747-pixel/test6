@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>啥物物件無去矣?</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  text-align: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.35) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(255,255,255,0.35) 1px,
+      transparent 1px
+    ),
+    linear-gradient(135deg, #bff4f4, #dff9ee 45%, #fff4c9);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  color: #24505a;
+  position: relative;
+}
+
+/* =========================
+   浴室裝飾
+========================= */
+
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.65);
+  border: 3px solid rgba(255,255,255,0.9);
+  pointer-events: none;
+  animation: floatBubble linear infinite;
+  z-index: 0;
+}
+
+.b1 {
+  width: 55px;
+  height: 55px;
+  left: 5%;
+  bottom: -70px;
+  animation-duration: 9s;
+}
+
+.b2 {
+  width: 32px;
+  height: 32px;
+  left: 16%;
+  bottom: -50px;
+  animation-duration: 7s;
+  animation-delay: 1s;
+}
+
+.b3 {
+  width: 72px;
+  height: 72px;
+  right: 7%;
+  bottom: -90px;
+  animation-duration: 11s;
+  animation-delay: 2s;
+}
+
+.b4 {
+  width: 38px;
+  height: 38px;
+  right: 20%;
+  bottom: -60px;
+  animation-duration: 8s;
+  animation-delay: 3s;
+}
+
+.b5 {
+  width: 25px;
+  height: 25px;
+  left: 38%;
+  bottom: -40px;
+  animation-duration: 6s;
+  animation-delay: 2s;
+}
+
+@keyframes floatBubble {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-115vh) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* 浴室小圖示 */
+
+.bathDecor {
+  position: fixed;
+  font-size: 55px;
+  opacity: 0.85;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.decor1 {
+  left: 25px;
+  bottom: 20px;
+  transform: rotate(-8deg);
+}
+
+.decor2 {
+  right: 25px;
+  bottom: 18px;
+  transform: rotate(8deg);
+}
+
+.decor3 {
+  right: 35px;
+  top: 25px;
+  font-size: 48px;
+}
+
+.decor4 {
+  left: 35px;
+  top: 28px;
+  font-size: 45px;
+}
+
+
+/* =========================
+   主容器
+========================= */
+
+#app {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 12px 18px 15px;
+}
+
+
+/* =========================
+   標題
+========================= */
+
+.titleArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 5px;
+}
+
+.titleIcon {
+  font-size: 42px;
+  animation: littleWiggle 2s ease-in-out infinite;
+}
+
+@keyframes littleWiggle {
+  0%,100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(7deg) translateY(-3px);
+  }
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 900;
+  letter-spacing: 2px;
+
+  color: #176b78;
+
+  text-shadow:
+    2px 3px 0 #ffffff,
+    4px 5px 0 rgba(55,160,170,0.25);
+}
+
+
+/* =========================
+   倒數區
+========================= */
+
+#timerBox {
+  width: 100%;
+  height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 3px 0 8px;
+}
+
+#timer {
+  width: 68px;
+  height: 68px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 34px;
+  font-weight: 900;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(145deg, #ff9f68, #ff6f91);
+
+  border: 5px solid #ffffff;
+
+  box-shadow:
+    0 5px 0 rgba(184,89,95,0.3),
+    0 8px 18px rgba(0,0,0,0.12);
+
+  opacity: 0;
+  transform: scale(0.7);
+
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+#timer.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#timer.last {
+  animation: timerPulse 0.5s infinite alternate;
+}
+
+@keyframes timerPulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.16);
+  }
+}
+
+
+/* =========================
+   遊戲區
+========================= */
+
+#gameArea {
+  width: min(900px, 94vw);
+
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 0 8px;
+}
+
+
+/* =========================
+   卡片
+========================= */
+
+.card {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  max-height: 46vh;
+
+  position: relative;
+
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  border: 5px solid #ffffff;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 0 rgba(48,145,158,0.25),
+    0 12px 22px rgba(0,0,0,0.14);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+
+  width: 28%;
+  height: 28%;
+
+  top: -12%;
+  left: -8%;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.5);
+
+  z-index: 2;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow:
+    0 11px 0 rgba(48,145,158,0.25),
+    0 17px 28px rgba(0,0,0,0.17);
+}
+
+.card:active {
+  transform: scale(0.96);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  padding: 7px;
+
+  display: block;
+
+  transition: transform 0.25s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+
+/* =========================
+   問號卡
+========================= */
+
+.questionCard {
+  background:
+    radial-gradient(circle at 25% 25%, #ffffff 0 5%, transparent 6%),
+    radial-gradient(circle at 75% 65%, #ffffff 0 4%, transparent 5%),
+    linear-gradient(145deg, #ffe68a, #ffb86b);
+
+  border-color: #ffffff;
+
+  animation: missingShake 0.55s ease;
+}
+
+@keyframes missingShake {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.07) rotate(-3deg);
+  }
+
+  50% {
+    transform: scale(1.07) rotate(3deg);
+  }
+
+  75% {
+    transform: scale(1.04) rotate(-2deg);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.questionMark {
+  width: 72%;
+  height: 72%;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(70px, 10vw, 120px);
+  font-weight: 900;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(145deg, #ff7d7d, #ff5791);
+
+  border: 6px solid rgba(255,255,255,0.9);
+
+  text-shadow:
+    3px 4px 0 rgba(180,70,90,0.25);
+
+  box-shadow:
+    inset 0 -8px 0 rgba(190,70,100,0.12),
+    0 7px 0 rgba(180,100,80,0.2);
+
+  animation: questionBounce 1s infinite ease-in-out;
+}
+
+@keyframes questionBounce {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* =========================
+   找回動畫
+========================= */
+
+.revealAnimation {
+  animation: revealPop 0.65s ease;
+}
+
+@keyframes revealPop {
+  0% {
+    transform: scale(0.7) rotate(-8deg);
+    opacity: 0.4;
+  }
+
+  45% {
+    transform: scale(1.12) rotate(4deg);
+    opacity: 1;
+  }
+
+  70% {
+    transform: scale(0.96) rotate(-2deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+
+/* =========================
+   開始按鈕
+========================= */
+
+#startBtn {
+  flex-shrink: 0;
+
+  min-width: 210px;
+
+  padding: 13px 30px;
+
+  border: none;
+  border-radius: 50px;
+
+  font-family: inherit;
+  font-size: 25px;
+  font-weight: 900;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(135deg, #38c9b5, #4d9cff);
+
+  box-shadow:
+    0 6px 0 #3180bd,
+    0 10px 20px rgba(45,113,145,0.2);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+#startBtn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 9px 0 #3180bd,
+    0 14px 23px rgba(45,113,145,0.23);
+}
+
+#startBtn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #3180bd,
+    0 5px 10px rgba(45,113,145,0.2);
+}
+
+#startBtn.playing {
+  background:
+    linear-gradient(135deg, #ff9d6c, #ff6f91);
+
+  box-shadow:
+    0 6px 0 #d95f76,
+    0 10px 20px rgba(210,80,100,0.2);
+}
+
+
+/* =========================
+   小螢幕 / 平板
+========================= */
+
+@media (max-width: 700px) {
+
+  #app {
+    padding: 8px 10px 12px;
+  }
+
+  .titleIcon {
+    font-size: 32px;
+  }
+
+  #timerBox {
+    height: 68px;
+  }
+
+  #timer {
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+    border-width: 4px;
+  }
+
+  #gameArea {
+    width: 96vw;
+    gap: 9px;
+  }
+
+  .card {
+    border-width: 4px;
+    border-radius: 17px;
+  }
+
+  #startBtn {
+    font-size: 21px;
+    padding: 11px 25px;
+  }
+
+  .bathDecor {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+}
+
+
+/* =========================
+   很窄的螢幕
+========================= */
+
+@media (max-width: 460px) {
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .titleIcon {
+    font-size: 27px;
+  }
+
+  #gameArea {
+    gap: 7px;
+  }
+
+  .card {
+    border-width: 3px;
+    border-radius: 13px;
+  }
+
+  #startBtn {
+    min-width: 175px;
+    font-size: 19px;
+  }
+}
+
+
+/* =========================
+   高螢幕
+========================= */
+
+@media (min-height: 800px) {
+
+  #gameArea {
+    max-width: 980px;
+    gap: 22px;
+  }
+
+  .card {
+    max-height: 50vh;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- 浴室泡泡 -->
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+<div class="bubble b4"></div>
+<div class="bubble b5"></div>
+
+<!-- 浴室裝飾 -->
+<div class="bathDecor decor1">🛁</div>
+<div class="bathDecor decor2">🧼</div>
+<div class="bathDecor decor3">🫧</div>
+<div class="bathDecor decor4">🚿</div>
+
+
+<div id="app">
+
+  <!-- 標題 -->
+  <div class="titleArea">
+    <div class="titleIcon">🛁</div>
+    <h1>啥物物件無去矣?</h1>
+    <div class="titleIcon">🫧</div>
+  </div>
+
+
+  <!-- 倒數 -->
+  <div id="timerBox">
+    <div id="timer"></div>
+  </div>
+
+
+  <!-- 遊戲圖卡 -->
+  <div id="gameArea"></div>
+
+
+  <!-- 開始 -->
+  <button id="startBtn">▶ 遊戲開始</button>
+
+</div>
+
+
+<script>
+
+// 將原本純檔名的陣列，修改為指向 images 資料夾的相對路徑
+const imageFiles = [
+  "images/1.PNG",
+  "images/2.PNG",
+  "images/3.PNG",
+  "images/4.PNG",
+  "images/5.PNG",
+  "images/6.PNG",
+  "images/7.PNG",
+  "images/8.PNG",
+  "images/9.PNG",
+  "images/10.PNG",
+  "images/11.PNG",
+  "images/12.PNG"
+];
+
+
+const gameArea = document.getElementById("gameArea");
+const timerDiv = document.getElementById("timer");
+const startBtn = document.getElementById("startBtn");
+
+let missingCard = null;
+let countdownInterval = null;
+
+
+/* =========================
+   音效系統
+========================= */
+
+let audioCtx = null;
+
+function initAudio() {
+
+  if (!audioCtx) {
+    audioCtx = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+  }
+
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+
+/* 一般短音 */
+function playTone(
+  frequency,
+  duration = 0.12,
+  type = "sine",
+  volume = 0.08
+) {
+
+  if (!audioCtx) return;
+
+  const oscillator = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(
+    frequency,
+    audioCtx.currentTime
+  );
+
+  gain.gain.setValueAtTime(
+    volume,
+    audioCtx.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioCtx.currentTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  oscillator.start();
+  oscillator.stop(
+    audioCtx.currentTime + duration
+  );
+}
+
+
+/* 開始遊戲音效 */
+function playStartSound() {
+
+  playTone(523.25, 0.1, "sine", 0.09);
+
+  setTimeout(() => {
+    playTone(659.25, 0.1, "sine", 0.09);
+  }, 90);
+
+  setTimeout(() => {
+    playTone(783.99, 0.18, "sine", 0.1);
+  }, 180);
+}
+
+
+/* 倒數音效 */
+function playCountdownSound() {
+
+  playTone(620, 0.1, "triangle", 0.08);
+}
+
+
+/* 最後一秒音效 */
+function playLastSecondSound() {
+
+  playTone(880, 0.18, "square", 0.07);
+}
+
+
+/* 物品消失音效 */
+function playDisappearSound() {
+
+  if (!audioCtx) return;
+
+  const oscillator = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  oscillator.type = "sine";
+
+  oscillator.frequency.setValueAtTime(
+    800,
+    audioCtx.currentTime
+  );
+
+  oscillator.frequency.exponentialRampToValueAtTime(
+    180,
+    audioCtx.currentTime + 0.35
+  );
+
+  gain.gain.setValueAtTime(
+    0.12,
+    audioCtx.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioCtx.currentTime + 0.35
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  oscillator.start();
+  oscillator.stop(
+    audioCtx.currentTime + 0.35
+  );
+}
+
+
+/* 找回物品音效 */
+function playRevealSound() {
+
+  playTone(523.25, 0.12, "sine", 0.08);
+
+  setTimeout(() => {
+    playTone(659.25, 0.12, "sine", 0.08);
+  }, 90);
+
+  setTimeout(() => {
+    playTone(783.99, 0.2, "sine", 0.1);
+  }, 180);
+}
+
+
+/* =========================
+   開始遊戲
+========================= */
+
+startBtn.addEventListener(
+  "click",
+  startGame
+);
+
+
+function startGame() {
+
+  initAudio();
+
+  playStartSound();
+
+  clearInterval(countdownInterval);
+
+  gameArea.innerHTML = "";
+
+  timerDiv.textContent = "";
+  timerDiv.className = "";
+
+  missingCard = null;
+
+  startBtn.classList.add("playing");
+  startBtn.textContent = "👀 看清楚喔！";
+
+
+  /* 取四張不重複圖片 */
+  let selected = shuffle(
+    [...imageFiles]
+  ).slice(0, 4);
+
+
+  /* 顯示四張圖卡 */
+  selected.forEach(src => {
+
+    const card =
+      document.createElement("div");
+
+    card.className = "card";
+
+    card.dataset.src = src;
+
+    card.innerHTML = `
+      <img src="${src}" alt="">
+    `;
+
+    gameArea.appendChild(card);
+  });
+
+
+  /* 5 秒倒數 */
+  let countdown = 5;
+
+  timerDiv.textContent = countdown;
+
+  timerDiv.classList.add("show");
+
+  playCountdownSound();
+
+
+  countdownInterval = setInterval(() => {
+
+    countdown--;
+
+    timerDiv.textContent = countdown;
+
+    timerDiv.classList.remove("last");
+
+    void timerDiv.offsetWidth;
+
+    timerDiv.classList.add("show");
+
+
+    if (countdown > 0) {
+
+      if (countdown === 1) {
+
+        timerDiv.classList.add("last");
+
+        playLastSecondSound();
+
+      } else {
+
+        playCountdownSound();
+
+      }
+
+    }
+
+
+    if (countdown === 0) {
+
+      clearInterval(countdownInterval);
+
+      setTimeout(() => {
+
+        hideOneCard();
+
+      }, 250);
+
+    }
+
+  }, 1000);
+}
+
+
+/* =========================
+   隱藏一張圖卡
+========================= */
+
+function hideOneCard() {
+
+  const cards =
+    document.querySelectorAll(".card");
+
+
+  if (cards.length === 0) return;
+
+
+  const randomIndex =
+    Math.floor(
+      Math.random() * cards.length
+    );
+
+
+  const card =
+    cards[randomIndex];
+
+
+  missingCard = card;
+
+
+  playDisappearSound();
+
+
+  /* 問號卡 */
+  card.classList.add("questionCard");
+
+
+  card.innerHTML = `
+    <div class="questionMark">?</div>
+  `;
+
+
+  timerDiv.textContent = "";
+  timerDiv.classList.remove("show");
+  timerDiv.classList.remove("last");
+
+
+  /* 只讓消失的那張可以點 */
+  card.addEventListener(
+    "click",
+    revealCard,
+    { once: true }
+  );
+
+
+  /* 改變按鈕 */
+  startBtn.textContent = "🔍 找到了嗎？";
+}
+
+
+/* =========================
+   翻回原本圖片
+========================= */
+
+function revealCard() {
+
+  if (!missingCard) return;
+
+
+  playRevealSound();
+
+
+  missingCard.classList.remove(
+    "questionCard"
+  );
+
+
+  missingCard.classList.add(
+    "revealAnimation"
+  );
+
+
+  missingCard.innerHTML = `
+    <img
+      src="${missingCard.dataset.src}"
+      alt=""
+    >
+  `;
+
+
+  startBtn.textContent = "✨ 太棒了！再來一次";
+
+
+  /* 小泡泡效果 */
+  createSparkles(
+    missingCard
+  );
+
+
+  missingCard = null;
+}
+
+
+/* =========================
+   找回時的小泡泡
+========================= */
+
+function createSparkles(card) {
+
+  const rect =
+    card.getBoundingClientRect();
+
+
+  for (let i = 0; i < 8; i++) {
+
+    const sparkle =
+      document.createElement("div");
+
+    sparkle.textContent =
+      i % 2 === 0 ? "✨" : "🫧";
+
+    sparkle.style.position =
+      "fixed";
+
+    sparkle.style.left =
+      (rect.left +
+       rect.width / 2) + "px";
+
+    sparkle.style.top =
+      (rect.top +
+       rect.height / 2) + "px";
+
+    sparkle.style.fontSize =
+      (18 + Math.random() * 20) + "px";
+
+    sparkle.style.pointerEvents =
+      "none";
+
+    sparkle.style.zIndex = "20";
+
+    document.body.appendChild(
+      sparkle
+    );
+
+
+    const angle =
+      Math.random() * Math.PI * 2;
+
+    const distance =
+      60 + Math.random() * 90;
+
+    const targetX =
+      Math.cos(angle) * distance;
+
+    const targetY =
+      Math.sin(angle) * distance;
+
+
+    sparkle.animate(
+      [
+        {
+          transform:
+            "translate(-50%, -50%) scale(0.5)",
+          opacity: 1
+        },
+        {
+          transform:
+            `translate(
+              calc(-50% + ${targetX}px),
+              calc(-50% + ${targetY}px)
+            )
+            scale(1.2)`,
+          opacity: 0
+        }
+      ],
+      {
+        duration: 650 + Math.random() * 250,
+        easing: "ease-out"
+      }
+    );
+
+
+    setTimeout(() => {
+
+      sparkle.remove();
+
+    }, 1000);
+  }
+}
+
+
+/* =========================
+   洗牌
+========================= */
+
+function shuffle(array) {
+
+  for (
+    let i = array.length - 1;
+    i > 0;
+    i--
+  ) {
+
+    const j =
+      Math.floor(
+        Math.random() * (i + 1)
+      );
+
+
+    [
+      array[i],
+      array[j]
+    ] = [
+      array[j],
+      array[i]
+    ];
+  }
+
+
+  return array;
+}
+
+</script>
+
+</body>
+</html>
